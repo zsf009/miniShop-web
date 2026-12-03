@@ -1,0 +1,66 @@
+.owner-page {
+  min-height: 100dvh;
+  background: var(--ms-color-page-bg);
+}
+
+/* 品牌粉底 + 默认深色标题（白字在 #fb7299 上只有 2.64:1，不要改白） */
+.owner-nav {
+  background: var(--ms-color-brand);
+}
+
+.owner-logout {
+  font-size: 14px;
+  color: var(--adm-color-text);
+}
+
+.owner-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 0;
+  color: var(--adm-color-text-secondary);
+  font-size: 14px;
+}
+
+.owner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 12px;
+  padding: 18px 16px 22px;
+  background: var(--adm-color-background);
+  border-radius: var(--adm-radius-l);
+}
+
+.owner-guide {
+  padding: 10px 12px;
+  background: var(--ms-blue-1);
+  border-radius: var(--adm-radius-m);
+  /* blue-7：白底 4.60:1，达 WCAG AA 正文 */
+  color: var(--ms-color-info-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.owner-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.owner-label {
+  color: var(--adm-color-text-secondary);
+  font-size: 13px;
+}
+
+.owner-field .adm-input {
+  padding: 10px 12px;
+  background: var(--adm-color-box);
+  border-radius: var(--adm-radius-m);
+}
+
+.owner-error {
+  color: var(--ms-pink-8);
+  font-size: 13px;
+}

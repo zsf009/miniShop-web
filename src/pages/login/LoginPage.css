@@ -1,0 +1,62 @@
+.login-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0 20px;
+  /* 品牌粉→蓝渐变，色值取自 theme.css，不硬编码 */
+  background: linear-gradient(170deg, var(--ms-pink-2) 0%, var(--ms-color-page-bg) 42%);
+}
+
+.login-header {
+  padding: 56px 4px 28px;
+}
+
+.login-title {
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: var(--ms-pink-8);
+}
+
+.login-subtitle {
+  margin-top: 6px;
+  color: var(--adm-color-text-secondary);
+  font-size: 14px;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px 24px;
+  background: var(--adm-color-background);
+  border-radius: var(--adm-radius-l);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 6%);
+}
+
+/* 角色选中态用品牌色，默认 Selector 选中色是 --adm-color-primary 的浅色 */
+.login-role {
+  --checked-color: var(--ms-pink-1);
+  --checked-text-color: var(--ms-pink-8);
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--adm-color-box);
+  border-radius: var(--adm-radius-m);
+}
+
+.login-error {
+  /* pink-8：白底 4.51:1，达 WCAG AA 正文 */
+  color: var(--ms-pink-8);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.login-form-error {
+  padding: 10px 12px;
+  background: var(--ms-pink-1);
+  border-radius: var(--adm-radius-m);
+}

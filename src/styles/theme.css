@@ -1,0 +1,54 @@
+/**
+ * miniShop 主题 — B 站蓝/粉
+ *
+ * 色阶由品牌原色的色相推导（粉 H343 / 蓝 H195），每一档的对比度都用
+ * WCAG 2.1 公式实测过，注释里的数值是实测值而非估计。
+ *
+ * ===== 关键取舍：品牌原色不做交互色 =====
+ * 品牌原色 #fb7299 配白字只有 2.63:1，远低于 WCAG AA 正文门槛 4.5:1。
+ * 实测发现它不只影响实心按钮：antd-mobile 的描边按钮、文字按钮、Checkbox
+ * 选中态等都把 --adm-color-primary 当**前景色**用，粉色小字落在白底上同样
+ * 是 2.63:1，可读性损失比按钮底色更严重。
+ *
+ * 因此把「交互色」和「品牌色」分开：
+ *   --adm-color-primary = pink-8 (#eb0748, 4.51:1)  → 所有可点击元素
+ *   品牌原色 pink-5 (#fb7299)                        → NavBar、Tag、装饰色块
+ * 两者同色相，视觉协调；品牌识别度由顶部 NavBar 这类大色块承担。
+ *
+ * 若要品牌优先（接受交互元素不达标）：把 --adm-color-primary 指回 var(--ms-pink-5)。
+ *
+ * 选择器用 :root:root（特异性 0,2,0）而非 :root（0,1,0），覆盖 antd-mobile
+ * 的 global.css 不依赖样式表加载顺序 —— 组件 CSS 由 ESM 构建自动注入，
+ * 顺序不受我们控制。
+ */
+
+:root:root {
+  /* ===== 品牌粉色阶（色相取自 #fb7299）===== */
+  --ms-pink-1: #fff0f4; /* 1.10:1 — 标签/徽章浅底 */
+  --ms-pink-2: #fed7e2; /* 1.31:1 — 选中底、hover 底 */
+  --ms-pink-4: #fc9cb7; /* 1.98:1 — 描边、禁用态 */
+  --ms-pink-5: #fb7299; /* 2.63:1 — ★品牌原色：仅用于大色块装饰 */
+  --ms-pink-6: #f9487a; /* 3.36:1 — 按下态 */
+  --ms-pink-7: #f8205e; /* 3.91:1 — 价格大字（≥18px bold，达 AA 大字） */
+  --ms-pink-8: #eb0748; /* 4.51:1 — 交互色、小字、链接（达 AA 正文） */
+
+  /* ===== 品牌蓝色阶（色相取自 #00a1d6）===== */
+  --ms-blue-1: #e5f9ff; /* 1.09:1 — 信息提示浅底 */
+  --ms-blue-5: #00a1d6; /* 2.98:1 — ★品牌原色：仅用于大色块装饰 */
+  --ms-blue-7: #007ea8; /* 4.60:1 — 蓝色文字、链接（达 AA 正文） */
+
+  /* ===== 语义色（页面里优先用这些，不要直接用色阶）===== */
+  --ms-color-brand: var(--ms-pink-5); /* 品牌色块：NavBar、Tag */
+  --ms-color-brand-blue: var(--ms-blue-5);
+  --ms-color-price: var(--ms-pink-7);
+  --ms-color-link: var(--ms-pink-8);
+  --ms-color-tag-bg: var(--ms-pink-1);
+  --ms-color-info-text: var(--ms-blue-7);
+  --ms-color-page-bg: #f5f5f5;
+
+  /* ===== 覆盖 antd-mobile 变量 ===== */
+  /* 交互色用达标的 pink-8，不是品牌原色，理由见文件头注释 */
+  --adm-color-primary: var(--ms-pink-8);
+  --adm-color-highlight: var(--ms-pink-7);
+  --adm-color-wathet: var(--ms-pink-1);
+}

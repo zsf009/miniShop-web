@@ -1,78 +1,48 @@
-# React + TypeScript + Vite
+# miniShop-web
 
-// 项目介绍
-这是一个基于 React 19 + TypeScript + Vite 的项目模板，用于快速启动 React 项目。
+miniShop 移动端 H5 前端。配套后端仓库：`../minShop`（Spring Boot 4 + Java 17，本地跑在 8080）。
 
-## 项目结构
+## 技术栈
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+| 项 | 版本 |
+|----|------|
+| Vite | 8.x |
+| React | 19.x |
+| TypeScript | 6.x |
+| antd-mobile | 5.43.x |
+| react-router | 7.18.x |
 
-Currently, two official plugins are available:
+包管理器用 **yarn 1**，不要混用 npm。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 启动
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+yarn install
+yarn dev        # 开发服务器，/api 已代理到 localhost:8080
+yarn build      # tsc -b && vite build
+yarn lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+联调需要后端先在本机 8080 启动。后端没起时接口请求会抛 `NetworkError`。
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+## 目录结构
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
 ```
+src/
+├── compat/     第三方库兼容层（见下方「注意」）
+├── services/   请求层与接口函数（http.ts 统一解包后端 Result）
+├── styles/     主题变量（theme.css）
+├── types/      与后端 DTO 对应的类型
+├── App.tsx     【临时】主题预览页，首个业务需求落地时替换
+└── main.tsx    入口
+```
+
+## 注意
+
+**`src/compat/antdMobileReact19.ts` 不能删。** antd-mobile 5 的命令式组件（Toast / Dialog / Modal / ActionSheet）在 React 19 下会静默失效 —— 不报错、不崩溃，就是不显示。该文件用官方 `unstableSetRender` 注入 `createRoot` 修复，必须在 `main.tsx` 最前引入。详见文件内注释。
+
+**接口以后端为准。** 所有请求走 `src/services/`，组件内不直接 `fetch`；代码里不要出现 `http://localhost:8080`，开发期走 Vite 代理。
+
+**主题色改动看 `src/styles/theme.css`。** 色阶的对比度数值都是 WCAG 实测值，改色时注意交互元素需达 4.5:1。
+
+详细架构约定见工作空间文档：`../shopAngent/01-doc/00-ai-rules/core/miniShop-前端架构与编码规范约束.md`

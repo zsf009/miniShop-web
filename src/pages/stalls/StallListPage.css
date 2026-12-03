@@ -1,0 +1,47 @@
+.stalls-page {
+  min-height: 100dvh;
+  background: var(--ms-color-page-bg);
+}
+
+/* 品牌粉底 + 默认深色标题（白字在 #fb7299 上只有 2.64:1，不要改白） */
+.stalls-nav {
+  background: var(--ms-color-brand);
+}
+
+.stalls-logout {
+  font-size: 14px;
+  color: var(--adm-color-text);
+}
+
+.stalls-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 0;
+  color: var(--adm-color-text-secondary);
+  font-size: 14px;
+}
+
+.stalls-empty {
+  padding-top: 56px;
+}
+
+.stalls-list {
+  margin: 12px;
+  overflow: hidden;
+  border-radius: var(--adm-radius-l);
+}
+
+/* 摊位名称比主营业务醒目 */
+.stalls-name {
+  color: var(--adm-color-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stalls-business {
+  margin-top: 4px;
+  color: var(--adm-color-text-secondary);
+  font-size: 13px;
+}
