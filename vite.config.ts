@@ -9,7 +9,7 @@ export default defineConfig({
     // 前端代码只写相对路径（如 /api/users），不要出现 http://localhost:8080。
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        target: 'http://localhost:90',
         changeOrigin: true,
       },
     },

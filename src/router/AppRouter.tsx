@@ -5,6 +5,7 @@ import RootRedirect from './RootRedirect'
 import LoginPage from '../pages/login/LoginPage'
 import OwnerHomePage from '../pages/owner/OwnerHomePage'
 import StallListPage from '../pages/stalls/StallListPage'
+import StallDetails from '../pages/stallDetails'
 
 /** 路由表。react-router 7 起从 'react-router' 导入，不再用 react-router-dom */
 export default function AppRouter() {
@@ -32,6 +33,14 @@ export default function AppRouter() {
           element={
             <RequireRole role="CUSTOMER">
               <StallListPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/stallDetails"
+          element={
+            <RequireRole role="CUSTOMER">
+              <StallDetails />
             </RequireRole>
           }
         />

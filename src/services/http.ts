@@ -11,6 +11,9 @@ const BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? ''
 /** 默认超时（毫秒） */
 const DEFAULT_TIMEOUT = 10_000
 
+/** 基础路径 */
+const REL_PATH = '/api/minishop'
+
 /**
  * 业务失败：请求已到达后端并返回了 Result，但 code !== 200。
  * message 为后端给出的面向用户的提示，可直接展示。
@@ -63,7 +66,7 @@ export interface RequestOptions {
 type Method = 'GET' | 'POST' | 'PUT' | 'DELETE'
 
 function buildUrl(path: string, params?: Record<string, QueryValue>): string {
-  const url = `${BASE_URL}${path}`
+  const url = `${BASE_URL}${REL_PATH}${path}`
   if (!params) return url
 
   const search = new URLSearchParams()
@@ -173,7 +176,6 @@ export async function request<T>(
 
   return payload.data as T
 }
-
 export const http = {
   get: <T>(path: string, options?: Omit<RequestOptions, 'body'>) =>
     request<T>('GET', path, options),

@@ -11,7 +11,7 @@ import type { Stall, StallSaveRequest } from '../types/stall'
  * 原样返回 null，不在这里转成抛错。
  */
 export function getMyStall(signal?: AbortSignal): Promise<Stall | null> {
-  return http.get<Stall | null>('/api/stalls/mine', { signal })
+  return http.get<Stall | null>('/stalls/mine', { signal })
 }
 
 /** PUT /api/stalls/mine — 保存自己的摊位，返回库里最新值 */
@@ -19,7 +19,7 @@ export function saveMyStall(
   params: StallSaveRequest,
   signal?: AbortSignal,
 ): Promise<Stall> {
-  return http.put<Stall>('/api/stalls/mine', {
+  return http.put<Stall>('/stalls/mine', {
     body: {
       stallName: params.stallName.trim(),
       mainBusiness: params.mainBusiness.trim(),
@@ -33,5 +33,5 @@ export function saveMyStall(
  * 在后端白名单里，免 token 即可访问（「附近摊位发现」需求会改成免登录浏览）。
  */
 export function getStallList(signal?: AbortSignal): Promise<Stall[]> {
-  return http.get<Stall[]>('/api/stalls', { signal })
+  return http.get<Stall[]>('/stalls', { signal })
 }

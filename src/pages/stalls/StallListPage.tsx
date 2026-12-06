@@ -49,6 +49,9 @@ export default function StallListPage() {
     clearSession()
     navigate('/login', { replace: true })
   }
+  const handleStallDetails = ()=>{
+    navigate('/stallDetails', { replace: true })
+  }
 
   return (
     <div className="stalls-page">
@@ -95,7 +98,7 @@ export default function StallListPage() {
           {/* 条目本期不绑定点击事件，也不加点击反馈样式 */}
           <List>
             {stalls.map(stall => (
-              <List.Item key={stall.id}>
+              <List.Item key={stall.id} onClick={handleStallDetails}>
                 <div className="stalls-name">{stall.stallName}</div>
                 <div className="stalls-business">{stall.mainBusiness}</div>
               </List.Item>

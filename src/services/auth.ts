@@ -8,7 +8,7 @@ import type { LoginRequest, Session } from '../types/auth'
  * 失败由 http 层抛 ApiError（code=400，message 可直接展示）。
  */
 export function login(params: LoginRequest, signal?: AbortSignal): Promise<Session> {
-  return http.post<Session>('/api/sessions', {
+  return http.post<Session>('/sessions', {
     body: {
       account: params.account.trim(),
       password: params.password,
