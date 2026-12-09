@@ -188,6 +188,20 @@ export default function OwnerHomePage() {
           >
             保存
           </Button>
+
+          {/* 摊位没填写就没有 id，详情页查不了，所以此时不给入口 */}
+          {stall !== null && (
+            <Button
+              block
+              color="primary"
+              fill="outline"
+              onClick={() => {
+                navigate(`/stallDetails?stallId=${stall.id}`)
+              }}
+            >
+              管理菜品
+            </Button>
+          )}
         </div>
       )}
     </div>

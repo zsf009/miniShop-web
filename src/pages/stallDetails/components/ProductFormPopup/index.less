@@ -1,0 +1,49 @@
+.product-form-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* 底部多留白避开 iOS 手势条 */
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+
+  .product-form-popup-title {
+    color: var(--adm-color-text);
+    font-size: 17px;
+  }
+
+  .product-form-popup-sub {
+    /* 紧跟标题，抵掉外层 gap */
+    margin-top: -8px;
+    color: var(--adm-color-text-secondary);
+    font-size: 13px;
+  }
+
+  .product-form-popup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .product-form-popup-label {
+    color: var(--adm-color-text-secondary);
+    font-size: 13px;
+  }
+
+  .adm-input {
+    padding: 10px 12px;
+    background: var(--adm-color-box);
+    border-radius: var(--adm-radius-m);
+  }
+
+  .product-form-popup-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-form-popup-error {
+    /* pink-8：白底 4.51:1，达 WCAG AA 正文 */
+    color: var(--ms-pink-8);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}

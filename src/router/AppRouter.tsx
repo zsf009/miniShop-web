@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
 import GuestOnly from './GuestOnly'
+import RequireLogin from './RequireLogin'
 import RequireRole from './RequireRole'
 import RootRedirect from './RootRedirect'
 import LoginPage from '../pages/login/LoginPage'
 import OwnerHomePage from '../pages/owner/OwnerHomePage'
 import StallListPage from '../pages/stalls/StallListPage'
-import StallDetails from '../pages/stallDetails'
+import StallDetailsPage from '../pages/stallDetails'
 
 /** 路由表。react-router 7 起从 'react-router' 导入，不再用 react-router-dom */
 export default function AppRouter() {
@@ -36,12 +37,13 @@ export default function AppRouter() {
             </RequireRole>
           }
         />
+        {/* 消费者和老板都能看详情，老板看自己的摊位时是编辑态，所以不限角色 */}
         <Route
           path="/stallDetails"
           element={
-            <RequireRole role="CUSTOMER">
-              <StallDetails />
-            </RequireRole>
+            <RequireLogin>
+              <StallDetailsPage />
+            </RequireLogin>
           }
         />
         <Route path="*" element={<RootRedirect />} />

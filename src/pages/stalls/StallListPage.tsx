@@ -49,8 +49,13 @@ export default function StallListPage() {
     clearSession()
     navigate('/login', { replace: true })
   }
-  const handleStallDetails = ()=>{
-    navigate('/stallDetails', { replace: true })
+  /**
+   * 进店铺详情。
+   * 必须带上 stallId —— 详情页按它查数据，缺了直接进错误态。
+   * 用 push 而不是 replace：replace 会吃掉列表这一条历史，详情页按返回键回不到列表。
+   */
+  const handleStallDetails = (stall: Stall) => {
+    navigate(`/stallDetails?stallId=${stall.id}`)
   }
 
   return (
@@ -95,10 +100,13 @@ export default function StallListPage() {
 
       {status === 'ready' && stalls.length > 0 && (
         <div className="stalls-list">
-          {/* 条目本期不绑定点击事件，也不加点击反馈样式 */}
           <List>
             {stalls.map(stall => (
-              <List.Item key={stall.id} onClick={handleStallDetails}>
+              <List.Item
+                key={stall.id}
+                clickable
+                onClick={() => handleStallDetails(stall)}
+              >
                 <div className="stalls-name">{stall.stallName}</div>
                 <div className="stalls-business">{stall.mainBusiness}</div>
               </List.Item>

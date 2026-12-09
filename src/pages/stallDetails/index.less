@@ -1,3 +1,52 @@
-.stallDetails-page{
+/**
+ * 店铺详情页 — 页面级样式。
+ * 分组、菜品、两个弹层的样式各自放在对应组件文件夹的 index.less 里。
+ */
 
+.stall-details-page {
+  min-height: 100dvh;
+  padding-bottom: 24px;
+  background: var(--ms-color-page-bg);
+
+  /* 品牌粉底 + 默认深色标题（白字在 #fb7299 上只有 2.63:1，不要改白） */
+  .stall-details-nav {
+    background: var(--ms-color-brand);
+  }
+
+  .stall-details-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 48px 0;
+    color: var(--adm-color-text-secondary);
+    font-size: 14px;
+  }
+
+  .stall-details-empty {
+    padding-top: 40px;
+  }
+
+  /* 摊位信息卡 */
+  .stall-details-card {
+    margin: 12px;
+    padding: 16px;
+    background: var(--adm-color-background);
+    border-radius: var(--adm-radius-l);
+  }
+
+  .stall-details-name {
+    color: var(--adm-color-text);
+    font-size: 18px;
+  }
+
+  .stall-details-business {
+    margin-top: 6px;
+    color: var(--adm-color-text-secondary);
+    font-size: 13px;
+  }
+
+  .stall-details-actions {
+    margin: 16px 12px 0;
+  }
 }

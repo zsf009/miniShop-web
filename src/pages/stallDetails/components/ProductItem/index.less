@@ -1,0 +1,24 @@
+.product-item {
+  .product-item-name {
+    color: var(--adm-color-text);
+    font-size: 14px;
+  }
+
+  /* 售完只改文字表现，不改背景，避免整行看起来像被禁用 */
+  .product-item-name-sold-out {
+    color: var(--adm-color-text-secondary);
+    text-decoration: line-through;
+  }
+
+  .product-item-tag {
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* 价格用品牌粉 7 档，比正文大一号做强调 */
+  .product-item-price {
+    color: var(--ms-color-price);
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
